@@ -18,12 +18,13 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 45
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
-      # Python 3.10 through 3.13 are supported. This job uses 3.10.11.
-      - uses: actions/setup-python@v5
+      # Python 3.10 through 3.13 are supported. This job uses Python 3.10.
+      # ubuntu-latest is 26.04, whose oldest 3.10 build is 3.10.20.
+      - uses: actions/setup-python@v7
         with:
-          python-version: "3.10.11"
+          python-version: "3.10"
 
       - name: Install pipeline packages
         run: pip install -r requirements.txt
