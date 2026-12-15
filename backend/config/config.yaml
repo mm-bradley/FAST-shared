@@ -1,0 +1,8 @@
+# FAST backend configuration
+# Paths under repo_root are relative to the repository root directory.
+
+paths:
+  repo_root: "."
+  final_products_dir: "backend/data_pipeline/outputs/final_products"
+  logs_dir: "backend/data_pipeline/outputs/logs"
+  dashboard_data_dir: "backend/data"

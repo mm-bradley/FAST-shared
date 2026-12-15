@@ -1,0 +1,19 @@
+__pycache__/
+*.pyc
+
+# Local planning (not in git)
+ROADMAP.md
+docs/
+
+# Virtual environment
+.venv/
+
+# IATI transaction extract
+backend/data_pipeline/outputs/final_products/*_iati_transactions.csv
+
+# Pipeline logs (generated at runtime)
+backend/data_pipeline/outputs/logs/*
+!backend/data_pipeline/outputs/logs/.gitkeep
+
+# Raw budget execution workbook (local only)
+backend/data_pipeline/budget_execution/raw_budget_execution.xlsx

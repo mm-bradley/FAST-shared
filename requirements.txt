@@ -1,0 +1,8 @@
+# FAST pipeline
+# Python 3.10 through 3.13.
+# The IATI pull and scripts/build_dashboard.py need pandas and pyyaml.
+
+pandas==2.3.2
+numpy==2.2.6
+pyyaml>=6.0.0
+openpyxl>=3.1.0

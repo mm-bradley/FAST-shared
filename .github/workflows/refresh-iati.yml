@@ -1,0 +1,51 @@
+name: Refresh IATI
+
+on:
+  schedule:
+    - cron: "0 6 1 * *"
+      timezone: Africa/Kinshasa
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: refresh-iati
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+
+      # Python 3.10 through 3.13 are supported. This job uses 3.10.11.
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.10.11"
+
+      - name: Install pipeline packages
+        run: pip install -r requirements.txt
+
+      - name: Pull IATI for DRC
+        env:
+          IATI_DSS_KEY: ${{ secrets.IATI_DSS_KEY }}
+        run: python scripts/run_backend.py --countries CD
+
+      - name: Rebuild the dashboard data
+        env:
+          TZ: Africa/Kinshasa
+        run: python scripts/build_dashboard.py
+
+      - name: Commit the rebuilt dashboard
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add dashboard/data.js dashboard/index.html
+          if git diff --staged --quiet; then
+            echo "Dashboard data is unchanged."
+          else
+            git commit -m "Refresh the IATI extract behind the dashboard."
+            git push
+          fi

@@ -1,0 +1,51 @@
+﻿disease_area,im_measure,im_measure_specifics,im_value,im_year,im_source_name,im_source
+malaria,estimated no. annual deaths,,67676,2024,WHO,https://www.who.int/data/gho/data/indicators/indicator-details/GHO/estimated-number-of-malaria-deaths
+malaria,estimated no. annual deaths,,67464,2023,WHO,https://www.who.int/data/gho/data/indicators/indicator-details/GHO/estimated-number-of-malaria-deaths
+malaria,estimated no. annual deaths,,70024,2022,WHO,https://www.who.int/data/gho/data/indicators/indicator-details/GHO/estimated-number-of-malaria-deaths
+malaria,estimated no. annual deaths,,70300,2021,WHO,https://www.who.int/data/gho/data/indicators/indicator-details/GHO/estimated-number-of-malaria-deaths
+malaria,estimated no. annual deaths,,75025,2020,WHO,https://www.who.int/data/gho/data/indicators/indicator-details/GHO/estimated-number-of-malaria-deaths
+malaria,incidence,per 1000 population at risk,313.3,2023,WHO,https://data.who.int/indicators/i/B868307/442CEA8?m49=180
+malaria,incidence,per 1000 population at risk,317.3,2022,WHO,https://data.who.int/indicators/i/B868307/442CEA8?m49=181
+malaria,incidence,per 1000 population at risk,329.4,2021,WHO,https://data.who.int/indicators/i/B868307/442CEA8?m49=182
+malaria,incidence,per 1000 population at risk,333.9,2020,WHO,https://data.who.int/indicators/i/B868307/442CEA8?m49=183
+malaria,incidence,per 1000 population at risk,337.6,2019,WHO,https://data.who.int/indicators/i/B868307/442CEA8?m49=184
+tuberculosis,estimated no. annual deaths,,65838,2024,WHO,https://worldhealthorg.shinyapps.io/tb_profiles/?_inputs_&tab=%22tables%22&lan=%22EN%22&iso3=%22COD%22&entity_type=%22country%22
+tuberculosis,estimated no. annual deaths,,76155,2023,WHO,https://worldhealthorg.shinyapps.io/tb_profiles/?_inputs_&tab=%22tables%22&lan=%22EN%22&iso3=%22COD%22&entity_type=%22country%23
+tuberculosis,estimated no. annual deaths,,79103,2022,WHO,https://worldhealthorg.shinyapps.io/tb_profiles/?_inputs_&tab=%22tables%22&lan=%22EN%22&iso3=%22COD%22&entity_type=%22country%24
+tuberculosis,estimated no. annual deaths,,91135,2021,WHO,https://worldhealthorg.shinyapps.io/tb_profiles/?_inputs_&tab=%22tables%22&lan=%22EN%22&iso3=%22COD%22&entity_type=%22country%25
+tuberculosis,estimated no. annual deaths,,94476,2020,WHO,https://worldhealthorg.shinyapps.io/tb_profiles/?_inputs_&tab=%22tables%22&lan=%22EN%22&iso3=%22COD%22&entity_type=%22country%26
+tuberculosis,incidence,per 100000 population,377,2024,WHO,https://worldhealthorg.shinyapps.io/tb_profiles/?_inputs_&tab=%22tables%22&lan=%22EN%22&iso3=%22COD%22&entity_type=%22country%22
+tuberculosis,incidence,per 100000 population,384.7,2023,WHO,https://worldhealthorg.shinyapps.io/tb_profiles/?_inputs_&tab=%22tables%22&lan=%22EN%22&iso3=%22COD%22&entity_type=%22country%23
+tuberculosis,incidence,per 100000 population,392.5,2022,WHO,https://worldhealthorg.shinyapps.io/tb_profiles/?_inputs_&tab=%22tables%22&lan=%22EN%22&iso3=%22COD%22&entity_type=%22country%24
+tuberculosis,incidence,per 100000 population,400.5,2021,WHO,https://worldhealthorg.shinyapps.io/tb_profiles/?_inputs_&tab=%22tables%22&lan=%22EN%22&iso3=%22COD%22&entity_type=%22country%25
+tuberculosis,incidence,per 100000 population,408.7,2020,WHO,https://worldhealthorg.shinyapps.io/tb_profiles/?_inputs_&tab=%22tables%22&lan=%22EN%22&iso3=%22COD%22&entity_type=%22country%26
+hiv,estimated no. annual deaths,,14000,2024,WHO,https://www.who.int/data/gho/data/indicators/indicator-details/GHO/number-of-deaths-due-to-hiv-aids
+hiv,estimated no. annual deaths,,15000,2023,,https://www.who.int/data/gho/data/indicators/indicator-details/GHO/number-of-deaths-due-to-hiv-aids
+hiv,estimated no. annual deaths,,16000,2022,,https://www.who.int/data/gho/data/indicators/indicator-details/GHO/number-of-deaths-due-to-hiv-aids
+hiv,estimated no. annual deaths,,19000,2021,,https://www.who.int/data/gho/data/indicators/indicator-details/GHO/number-of-deaths-due-to-hiv-aids
+hiv,estimated no. annual deaths,,23000,2020,,https://www.who.int/data/gho/data/indicators/indicator-details/GHO/number-of-deaths-due-to-hiv-aids
+immunization,estimated no. annual deaths,averted due to vaccination in previous years,157000,2025,Vaccine Impact Modeling Consortium,https://montagu.vaccineimpact.org/2021/visualisation/
+immunization,estimated no. annual deaths,averted due to vaccination in previous years,154000,2024,Vaccine Impact Modeling Consortium,https://montagu.vaccineimpact.org/2021/visualisation/
+immunization,estimated no. annual deaths,averted due to vaccination in previous years,148000,2023,Vaccine Impact Modeling Consortium,https://montagu.vaccineimpact.org/2021/visualisation/
+immunization,estimated no. annual deaths,averted due to vaccination in previous years,141000,2022,Vaccine Impact Modeling Consortium,https://montagu.vaccineimpact.org/2021/visualisation/
+immunization,estimated no. annual deaths,averted due to vaccination in previous years,120000,2021,Vaccine Impact Modeling Consortium,https://montagu.vaccineimpact.org/2021/visualisation/
+reproductive health,maternal mortality ratio,per 100000 live births,427,2023,WHO,https://www.who.int/data/gho/data/indicators/indicator-details/GHO/maternal-mortality-ratio-(per-100-000-live-births)
+reproductive health,maternal mortality ratio,per 100000 live births,456,2022,WHO,https://www.who.int/data/gho/data/indicators/indicator-details/GHO/maternal-mortality-ratio-(per-100-000-live-births)
+reproductive health,maternal mortality ratio,per 100000 live births,507,2021,WHO,https://www.who.int/data/gho/data/indicators/indicator-details/GHO/maternal-mortality-ratio-(per-100-000-live-births)
+reproductive health,maternal mortality ratio,per 100000 live births,489,2020,WHO,https://www.who.int/data/gho/data/indicators/indicator-details/GHO/maternal-mortality-ratio-(per-100-000-live-births)
+reproductive health,maternal mortality ratio,per 100000 live births,493,2019,WHO,https://www.who.int/data/gho/data/indicators/indicator-details/GHO/maternal-mortality-ratio-(per-100-000-live-births)
+maternal & child health,estimated no. annual deaths,under five,306481,2023,WHO,https://www.who.int/data/gho/data/indicators/indicator-details/GHO/number-of-under-five-deaths
+maternal & child health,estimated no. annual deaths,under five,166447,2022,WHO,https://www.who.int/data/gho/data/indicators/indicator-details/GHO/number-of-under-five-deaths
+maternal & child health,estimated no. annual deaths,under five,140034,2021,WHO,https://www.who.int/data/gho/data/indicators/indicator-details/GHO/number-of-under-five-deaths
+maternal & child health,estimated no. annual deaths,under five,309189,2020,WHO,https://www.who.int/data/gho/data/indicators/indicator-details/GHO/number-of-under-five-deaths
+maternal & child health,estimated no. annual deaths,under five,167778,2019,WHO,https://www.who.int/data/gho/data/indicators/indicator-details/GHO/number-of-under-five-deaths
+nutrition,stunting,among children under 5,8721000,2024,WHO,https://www.who.int/data/gho/data/indicators/indicator-details/GHO/gho-jme-stunting-numbers-(in-millions)
+nutrition,stunting,among children under 5,8422000,2023,WHO,https://www.who.int/data/gho/data/indicators/indicator-details/GHO/gho-jme-stunting-numbers-(in-millions)
+nutrition,stunting,among children under 5,8125100,2022,WHO,https://www.who.int/data/gho/data/indicators/indicator-details/GHO/gho-jme-stunting-numbers-(in-millions)
+nutrition,stunting,among children under 5,7790800,2021,WHO,https://www.who.int/data/gho/data/indicators/indicator-details/GHO/gho-jme-stunting-numbers-(in-millions)
+nutrition,stunting,among children under 5,7506700,2020,WHO,https://www.who.int/data/gho/data/indicators/indicator-details/GHO/gho-jme-stunting-numbers-(in-millions)
+nutrition,overweight,among children under 5,822600,2024,WHO,https://www.who.int/data/gho/data/indicators/indicator-details/GHO/gho-jme-overweight-numbers-(in-millions)
+nutrition,overweight,among children under 5,739300,2023,WHO,https://www.who.int/data/gho/data/indicators/indicator-details/GHO/gho-jme-overweight-numbers-(in-millions)
+nutrition,overweight,among children under 5,678400,2022,WHO,https://www.who.int/data/gho/data/indicators/indicator-details/GHO/gho-jme-overweight-numbers-(in-millions)
+nutrition,overweight,among children under 5,635000,2021,WHO,https://www.who.int/data/gho/data/indicators/indicator-details/GHO/gho-jme-overweight-numbers-(in-millions)
+nutrition,overweight,among children under 5,605700,2020,WHO,https://www.who.int/data/gho/data/indicators/indicator-details/GHO/gho-jme-overweight-numbers-(in-millions)

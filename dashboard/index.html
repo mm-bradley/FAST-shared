@@ -1,0 +1,555 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>FAST DRC — Health Funding Dashboard</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css?v=20261209a">
+  <script src="https://cdn.plot.ly/plotly-2.35.2.min.js"></script>
+</head>
+<body>
+  <header class="top">
+    <div class="brand">
+      <div class="brand-copy">
+        <div class="brand-name">FAST DRC</div>
+        <div class="brand-sub" data-i18n="brand">Health Funding Dashboard</div>
+      </div>
+      <span class="demo-mark">DEMO</span>
+    </div>
+    <nav class="tabs" aria-label="Dashboard sections">
+      <button type="button" class="tab active" data-tab="home" data-i18n="tab_home">Home</button>
+      <button type="button" class="tab" data-tab="funding" data-i18n="tab_funding">Donor Funding</button>
+      <button type="button" class="tab" data-tab="domestic" data-i18n="tab_domestic">Domestic Financing</button>
+      <button type="button" class="tab" data-tab="cost" data-i18n="tab_cost">Cost-Effectiveness</button>
+    </nav>
+    <button type="button" id="lang" class="lang" data-i18n="lang">Français</button>
+  </header>
+
+  <main>
+    <section id="home" class="panel active">
+      <div class="home-dark">
+      <div class="home-hero">
+        <div class="home-hero-copy">
+          <div class="heading-block">
+            <h2 data-i18n="welcome_title">Welcome</h2>
+            <h3 data-i18n="welcome_sub">To the FAST Dashboard</h3>
+          </div>
+          <p class="update-pill"><span id="update-pill"></span></p>
+          <p class="intro" data-i18n="welcome_intro">Health financing for the Democratic Republic of the Congo: commitments from major donors, what the government has executed, and how interventions compare on cost-effectiveness.</p>
+          <button type="button" class="learn-more" id="learn-more" data-i18n="learn_more">Learn more</button>
+        </div>
+        <div class="home-hero-art">
+          <img class="home-hero-photo" src="pexels-alain-nkingi-290332318-13428229.jpg" alt="">
+          <div class="home-hero-mark" aria-hidden="true">
+            <div class="home-shape-circle"></div>
+            <div class="home-shape-wedge"></div>
+          </div>
+          <p class="home-hero-credit" data-i18n="hero_credit">Alain Nkingi on Pexels, near Kalemie, DRC</p>
+        </div>
+      </div>
+      <section id="home-views" class="home-block">
+        <p class="eyebrow" data-i18n="views_eyebrow">Where to Look</p>
+        <h2 data-i18n="views_title">Three Views</h2>
+        <div class="view-cards">
+          <button type="button" class="view-card" data-goto="funding">
+            <span class="view-pill" data-i18n="card_donor_k">Donors</span>
+            <span class="view-title" data-i18n="tab_funding">Donor Funding</span>
+            <span class="view-copy" data-i18n="card_donor_c">Commitments from major donors, by health area and over time.</span>
+          </button>
+          <button type="button" class="view-card" data-goto="domestic">
+            <span class="view-pill" data-i18n="card_df_k">Government</span>
+            <span class="view-title" data-i18n="tab_domestic">Domestic Financing</span>
+            <span class="view-copy" data-i18n="card_df_c">Health allocations and execution through completed years.</span>
+          </button>
+          <button type="button" class="view-card" data-goto="cost">
+            <span class="view-pill" data-i18n="card_ce_k">Context</span>
+            <span class="view-title" data-i18n="tab_cost">Cost-Effectiveness</span>
+            <span class="view-copy" data-i18n="card_ce_c">Compare interventions and the burden behind each health area.</span>
+          </button>
+        </div>
+      </section>
+      <section class="band">
+        <p class="eyebrow use-eyebrow" data-i18n="use_eyebrow">What the Data Is For</p>
+        <h2 data-i18n="use_title">Use Cases</h2>
+        <div class="use-grid">
+          <div>
+            <p class="use-n">01</p>
+            <h3 data-i18n="use_1_t">Review Annual Performance</h3>
+            <p id="use-1"></p>
+          </div>
+          <div>
+            <p class="use-n">02</p>
+            <h3 data-i18n="use_2_t">See Whether Money Has Gone Out</h3>
+            <p id="use-2"></p>
+          </div>
+          <div>
+            <p class="use-n">03</p>
+            <h3 data-i18n="use_3_t">Find the Health Areas That Moved</h3>
+            <p id="use-3" data-i18n="use_3_b"></p>
+          </div>
+          <div>
+            <p class="use-n">04</p>
+            <h3 data-i18n="use_4_t">Compare Donor and Domestic Financing</h3>
+            <p id="use-4" data-i18n="use_4_b"></p>
+          </div>
+        </div>
+      </section>
+      <section class="home-block">
+        <p class="eyebrow" data-i18n="ask_eyebrow">Start from a Question</p>
+        <h2 data-i18n="ask_title">Examples, and Where to Look</h2>
+        <p class="intro" id="ask-lede"></p>
+        <table class="ask">
+          <thead>
+            <tr>
+              <th data-i18n="ask_q" scope="col">Question</th>
+              <th data-i18n="ask_where" scope="col">Where It Is Answered</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td data-i18n="ask_1q"></td>
+              <td><button type="button" class="ask-go" data-goto="funding" data-view="overview" data-i18n="ask_1w">Donor Funding · Overview</button></td>
+            </tr>
+            <tr>
+              <td data-i18n="ask_2q"></td>
+              <td><button type="button" class="ask-go" data-goto="funding" data-view="detail" data-i18n="ask_2w">Donor Funding · Donor Detail</button></td>
+            </tr>
+            <tr>
+              <td data-i18n="ask_3q"></td>
+              <td><button type="button" class="ask-go" data-goto="funding" data-view="areas" data-i18n="ask_3w">Donor Funding · Health Areas</button></td>
+            </tr>
+            <tr>
+              <td data-i18n="ask_4q"></td>
+              <td><button type="button" class="ask-go" data-goto="domestic" data-i18n="ask_4w">Domestic Financing</button></td>
+            </tr>
+            <tr>
+              <td data-i18n="ask_5q"></td>
+              <td><button type="button" class="ask-go" data-goto="cost" data-i18n="ask_5w">Cost-Effectiveness</button></td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
+      </div>
+      <section class="band band-soft">
+        <p class="eyebrow" data-i18n="read_eyebrow">How to Read a Number</p>
+        <h2 data-i18n="read_title">Key Terms</h2>
+        <div class="read-grid">
+          <div>
+            <h3 data-i18n="gloss_gross_commitment">Gross Commitments</h3>
+            <p data-i18n="read_gross_commitment"></p>
+          </div>
+          <div>
+            <h3 data-i18n="read_h_commitment">Commitments</h3>
+            <p data-i18n-html="read_terminal_commitment"></p>
+          </div>
+          <div>
+            <h3 data-i18n="gloss_incoming">Incoming funds</h3>
+            <p data-i18n="read_incoming"></p>
+          </div>
+          <div>
+            <h3 data-i18n="gloss_disbursement">Disbursement</h3>
+            <p data-i18n="read_disbursement"></p>
+          </div>
+          <div>
+            <h3 data-i18n="gloss_expenditure">Expenditure</h3>
+            <p data-i18n="read_expenditure"></p>
+          </div>
+          <div>
+            <h3 data-i18n="gloss_gross">Gross Outflow</h3>
+            <p data-i18n="read_gross"></p>
+          </div>
+          <div>
+            <h3 data-i18n="read_h_outflow">Outflow</h3>
+            <p data-i18n-html="read_terminal"></p>
+          </div>
+          <div>
+            <h3 data-i18n="gloss_execution">Execution</h3>
+            <p data-i18n="read_execution"></p>
+          </div>
+        </div>
+      </section>
+      <div class="home-ref">
+        <h2 data-i18n="ref_h">Reference</h2>
+        <p class="intro" data-i18n="ref_lede">Common questions, a glossary, and the sources behind the figures.</p>
+      </div>
+      <article>
+        <h2 data-i18n="faq_h">Frequently Asked Questions</h2>
+        <details class="fold">
+          <summary data-i18n="faq_q1">How accurate is the data?</summary>
+          <p data-i18n-html="faq_a1"></p>
+        </details>
+        <details class="fold">
+          <summary data-i18n="faq_q2">Are the amounts commitments or disbursements?</summary>
+          <p data-i18n-html="faq_a2"></p>
+        </details>
+        <details class="fold">
+          <summary data-i18n="faq_q3">How are health areas determined?</summary>
+          <p data-i18n-html="faq_a3"></p>
+        </details>
+        <details class="fold">
+          <summary data-i18n="faq_q4">Is there double-counting?</summary>
+          <p data-i18n-html="faq_a4"></p>
+        </details>
+      </article>
+      <article>
+        <h2 data-i18n="gloss_h">Glossary</h2>
+        <p class="note" data-i18n="gloss_note"></p>
+        <details class="fold">
+          <summary data-i18n="gloss_gross_commitment">Gross Commitments</summary>
+          <p class="note" data-i18n="gloss_def_gross_commitment"></p>
+        </details>
+        <details class="fold">
+          <summary data-i18n="gloss_terminal_commitment">Commitments</summary>
+          <p class="note" data-i18n="gloss_def_terminal_commitment"></p>
+        </details>
+        <details class="fold">
+          <summary data-i18n="gloss_disbursement">Disbursement</summary>
+          <p class="note" data-i18n="gloss_def_disbursement"></p>
+        </details>
+        <details class="fold">
+          <summary data-i18n="gloss_expenditure">Expenditure</summary>
+          <p class="note" data-i18n="gloss_def_expenditure"></p>
+        </details>
+        <details class="fold">
+          <summary data-i18n="gloss_incoming">Incoming funds</summary>
+          <p class="note" data-i18n="gloss_def_incoming"></p>
+        </details>
+        <details class="fold">
+          <summary data-i18n="gloss_gross">Gross Outflow</summary>
+          <p class="note" data-i18n="gloss_def_gross"></p>
+        </details>
+        <details class="fold">
+          <summary data-i18n="gloss_terminal">Outflow</summary>
+          <p class="note" data-i18n="gloss_def_terminal"></p>
+        </details>
+        <details class="fold">
+          <summary data-i18n="gloss_execution">Execution</summary>
+          <p class="note" data-i18n="gloss_def_execution"></p>
+        </details>
+        <details class="fold">
+          <summary data-i18n="gloss_health">Health area</summary>
+          <p class="note" data-i18n="gloss_def_health"></p>
+        </details>
+        <details class="fold">
+          <summary data-i18n="gloss_systems">Health systems</summary>
+          <p class="note" data-i18n="gloss_def_systems"></p>
+        </details>
+        <details class="fold">
+          <summary data-i18n="gloss_nutrition">Nutrition</summary>
+          <p class="note" data-i18n="gloss_def_nutrition"></p>
+        </details>
+        <details class="fold">
+          <summary data-i18n="gloss_idc">Infectious disease control</summary>
+          <p class="note" data-i18n="gloss_def_idc"></p>
+        </details>
+        <details class="fold">
+          <summary data-i18n="gloss_malaria">Malaria</summary>
+          <p class="note" data-i18n="gloss_def_malaria"></p>
+        </details>
+        <details class="fold">
+          <summary data-i18n="gloss_hiv">HIV and other STIs</summary>
+          <p class="note" data-i18n="gloss_def_hiv"></p>
+        </details>
+        <details class="fold">
+          <summary data-i18n="gloss_rh">Reproductive health</summary>
+          <p class="note" data-i18n="gloss_def_rh"></p>
+        </details>
+        <details class="fold">
+          <summary data-i18n="gloss_tb">Tuberculosis</summary>
+          <p class="note" data-i18n="gloss_def_tb"></p>
+        </details>
+        <details class="fold">
+          <summary data-i18n="gloss_basic">Basic health care</summary>
+          <p class="note" data-i18n="gloss_def_basic"></p>
+        </details>
+        <details class="fold">
+          <summary data-i18n="gloss_ncd">NCDs and mental health</summary>
+          <p class="note" data-i18n="gloss_def_ncd"></p>
+        </details>
+        <details class="fold">
+          <summary data-i18n="gloss_other">Other</summary>
+          <p class="note" data-i18n="gloss_def_other"></p>
+        </details>
+      </article>
+      <article>
+        <h2 data-i18n="src_h">Sources</h2>
+        <details class="fold">
+          <summary data-i18n="src_donors">Donor Funding</summary>
+          <p class="note" data-i18n-html="src_iati"></p>
+          <p class="note"><a href="https://iatistandard.org/" data-i18n="src_iati_name">IATI</a></p>
+        </details>
+        <details class="fold">
+          <summary data-i18n="src_df_h">Domestic Financing</summary>
+          <p class="note" data-i18n="src_df"></p>
+        </details>
+        <details class="fold">
+          <summary data-i18n="src_ce_h">Cost-Effectiveness</summary>
+          <p class="note" data-i18n="src_ce"></p>
+          <p class="note"><a href="https://www.who.int/data/gho">WHO</a> · <a href="https://www.vaccineimpact.org/">Vaccine Impact Modeling Consortium</a></p>
+        </details>
+      </article>
+      <footer class="home-footer">
+        <p data-i18n="home_credit">Developed in 2026 in partnership with PATH.</p>
+      </footer>
+    </section>
+
+    <section id="funding" class="panel" hidden>
+      <div class="page-dark">
+        <div class="pills" id="fund-nav">
+          <button type="button" class="pill active" data-view="overview" data-i18n="view_overview">Overview</button>
+          <button type="button" class="pill" data-view="detail" data-i18n="view_detail">Donor Detail</button>
+          <button type="button" class="pill" data-view="areas" data-i18n="view_areas">Health Areas</button>
+        </div>
+        <div data-hero="overview">
+          <p class="eyebrow" data-i18n="fund_eyebrow">Donor Funding</p>
+          <h1 data-i18n="fund_title">DRC Health Funding, 2024–2026</h1>
+          <p class="lede" data-i18n="fund_lede">IATI health transactions for the DRC, in US dollars. This page shows commitments and outflows over time, how they are spread across donors and health areas, and where the funds move.</p>
+          <button type="button" class="learn-more" id="about-data" data-i18n="about_open">Learn More About this Data</button>
+        </div>
+        <div data-hero="detail" hidden>
+          <p class="eyebrow" data-i18n="fund_eyebrow">Donor Funding</p>
+          <h1 data-i18n="view_detail">Donor Detail</h1>
+          <p class="lede" data-i18n="detail_lede">Pick a donor to see its commitments beside its outflows, its outflows by health area, and the grant timeline. The flow chart on the overview is separate from this timeline.</p>
+        </div>
+        <div data-hero="areas" hidden>
+          <p class="eyebrow" data-i18n="fund_eyebrow">Donor Funding</p>
+          <h1 data-i18n="view_areas">Health Areas</h1>
+          <p class="lede" id="area-lede"></p>
+        </div>
+        <button type="button" class="data-download" data-download="funding" data-i18n="download_data">Download data</button>
+      </div>
+      <div id="fund-overview">
+      <section class="overview-section">
+        <h2 data-i18n="kpi_h">Key Performance Indicators</h2>
+        <div id="kpis" class="kpis kpis-lead"></div>
+        <div id="kpis-more" class="kpis kpis-more"></div>
+      </section>
+      <section class="overview-section">
+        <h2 data-i18n="sec_time">Over Time</h2>
+      <article>
+        <h2 data-i18n="h_totals">Commitments and Outflows</h2>
+        <div id="chart-totals" class="chart"></div>
+        <p class="note" id="totals-note"></p>
+      </article>
+      </section>
+      <section class="overview-section">
+        <h2 data-i18n="sec_donor">By Donor</h2>
+      <article>
+        <h2 data-i18n="h_commit">New Commitments by Donor</h2>
+        <div id="chart-commitments" class="chart"></div>
+      </article>
+      <article>
+        <h2 data-i18n="h_out">Outflows by Donor</h2>
+        <div id="chart-outflow" class="chart tall"></div>
+      </article>
+      <article>
+        <h2 data-i18n="h_portion">Largest New Commitments and Outflows</h2>
+        <p class="note" data-i18n="note_portion">Each year is ranked independently. Switch between the seven donors with the largest new commitments and outflows. Outflows can pay earlier commitments, so the bars are not shares of one another.</p>
+        <div class="pills" id="portion-nav">
+          <button type="button" class="pill" data-rank="commitment" data-i18n="portion_committers">Largest commitments</button>
+          <button type="button" class="pill active" data-rank="outflow" data-i18n="portion_disbursers">Largest outflows</button>
+        </div>
+        <div class="portion">
+          <div class="chart-block">
+            <p class="year-pill">2025</p>
+            <div id="chart-portion-2025" class="chart"></div>
+          </div>
+          <div class="chart-block">
+            <p class="year-pill" data-i18n="y2026">2026 to Date</p>
+            <div id="chart-portion-2026" class="chart"></div>
+          </div>
+        </div>
+      </article>
+      </section>
+      <section class="overview-section">
+        <h2 data-i18n="sec_area">By Health Area</h2>
+      <article>
+        <h2 data-i18n="h_health">Outflows by Health Area</h2>
+        <div id="chart-health" class="chart tall"></div>
+        <p class="note" data-i18n="note_health">Each category groups OECD DAC CRS purpose codes (sector vocabulary 1). An activity coded to several health purposes is split by the reported percentages, or in equal parts when no percentage is published.</p>
+      </article>
+      </section>
+      <section class="overview-section">
+        <h2 data-i18n="sec_flow">Flow of Funds</h2>
+      <article>
+        <h2 data-i18n="h_flow">Where the Money Moves</h2>
+        <div class="flow-read">
+          <div>
+            <h3 data-i18n="flow_c1">Where Organisations Sit</h3>
+            <p class="note" data-i18n="flow_c1b">An organisation that only provides funds is placed on the left. An organisation that both receives funds and sends them onward is placed in the centre. A recipient that does not send funds onward is placed on the right.</p>
+          </div>
+          <div>
+            <h3 data-i18n="flow_c2">What Each Ribbon Shows</h3>
+            <p class="note" data-i18n="flow_c2b">Each ribbon is a reported movement of funds in the selected year. Incoming funds run from the named provider to the organisation that reported receiving them. A disbursement runs from the reporting organisation to the named recipient. Spending by the reporting organisation itself is drawn to Direct Spending.</p>
+          </div>
+          <div>
+            <h3 data-i18n="flow_c3">How Nodes Are Combined</h3>
+            <p class="note" data-i18n="flow_c3b">The Ministry of Health and Provinces nodes are grouped and include several related recipients. Hover a grouped node to see its parts, or select a node to list the transactions.</p>
+          </div>
+        </div>
+        <div id="flow-years" class="pills"></div>
+        <div id="chart-flow" class="chart flow"></div>
+      </article>
+      </section>
+      </div>
+      <div id="fund-detail" hidden>
+        <label class="sr-only" for="donor-select" data-i18n="donor_menu">Donor</label>
+        <select id="donor-select"></select>
+        <article>
+          <h2 data-i18n="detail_years">Commitments and Outflows</h2>
+          <div id="chart-donor-years" class="chart"></div>
+        </article>
+        <article>
+          <h2 data-i18n="h_health">Outflows by Health Area</h2>
+          <div id="chart-donor-health" class="chart"></div>
+        </article>
+        <article>
+          <h2 data-i18n="detail_time">Grant Timeline</h2>
+          <p class="note" data-i18n="detail_dates">Each bar runs from the activity start to the activity end published to IATI. The thickness follows the commitment. The title is in the hover. The grants shown are those that have had a transaction recorded since 1 January 2024.</p>
+          <div class="pills" id="timeline-limit">
+            <button type="button" class="pill" data-limit="12" data-i18n="timeline_12">12 Largest</button>
+            <button type="button" class="pill active" data-limit="all" data-i18n="timeline_all">All</button>
+          </div>
+          <div id="chart-donor-timeline" class="chart timeline"></div>
+        </article>
+      </div>
+      <div id="fund-areas" hidden>
+        <div id="area-board" class="area-board"></div>
+        <dialog id="area-dialog">
+          <div class="area-dialog-head">
+            <div>
+              <p class="eyebrow" id="area-dialog-kicker"></p>
+              <h2 id="area-dialog-title"></h2>
+            </div>
+            <button type="button" id="area-dialog-close"></button>
+          </div>
+          <p class="note" id="area-dialog-note"></p>
+          <p class="note" id="area-dialog-def"></p>
+          <div id="chart-area-detail" class="chart"></div>
+          <h3 id="area-dialog-top"></h3>
+          <p class="note" id="area-dialog-top-note"></p>
+          <div id="area-contributors" class="contrib"></div>
+        </dialog>
+        <article>
+          <h2 data-i18n="bubble_h">Donor Diversification by Health Area</h2>
+          <p class="note" data-i18n="bubble_note">Each bubble is a donor’s active commitments in that health area. The size is its share of the area. A grant is included when its dates include today. Donors below $15m are grouped as Other, shown at the end.</p>
+          <div id="chart-bubbles" class="chart bubble"></div>
+        </article>
+        <article>
+          <h2 data-i18n="donut_h">Active Commitments by Purpose Code</h2>
+          <p class="note" data-i18n="donut_note">Grants whose dates include today. The outer ring is the DAC 3-digit category and the inner ring is the DAC 5-digit purpose.</p>
+          <div class="donut-layout">
+            <div id="donut-table"></div>
+            <div id="chart-donut" class="chart donut"></div>
+          </div>
+        </article>
+      </div>
+      <dialog id="about-dialog">
+        <div class="area-dialog-head">
+          <div>
+            <p class="eyebrow" id="about-kicker"></p>
+            <h2 id="about-title"></h2>
+          </div>
+          <button type="button" id="about-close"></button>
+        </div>
+        <p class="note" id="about-scope"></p>
+        <div id="about-stats" class="about-stats"></div>
+        <h3 id="about-missing-h"></h3>
+        <p class="note" id="about-missing-note"></p>
+        <table class="about-missing" id="about-missing"></table>
+      </dialog>
+    </section>
+
+    <section id="domestic" class="panel" hidden>
+      <div class="page-dark">
+        <p class="eyebrow" data-i18n="df_eyebrow">Government</p>
+        <h1 data-i18n="df_title">Domestic Financing</h1>
+        <p class="lede" data-i18n="df_lede">How the government allocates and executes its health budget, for completed years.</p>
+        <button type="button" class="data-download" data-download="domestic" data-i18n="download_data">Download data</button>
+      </div>
+      <article>
+        <h2 data-i18n="df_comp">Composition of Health Allocations</h2>
+        <p class="note" data-i18n="df_comp_n">Health (Function) is funds for all government institutions performing health-related functions. Health (Administration) is the subset of funds directed to the Ministry of Health specifically. Administration is not drawn on the trend charts.</p>
+        <div id="chart-df-comp" class="chart"></div>
+      </article>
+      <div class="split">
+        <article>
+          <h2 data-i18n="df_trend">Budget Allocation Trend</h2>
+          <p class="note" data-i18n="df_trend_n">The line is the percentage of the government budget allocated to Health (Function). In 2001, African Union countries pledged to set aside at least 15% of their annual national budgets for health care under the Abuja Declaration.</p>
+          <div id="chart-df-trend" class="chart"></div>
+        </article>
+        <article>
+          <h2 data-i18n="df_exec">Budget Execution Trend</h2>
+          <p class="note" data-i18n="df_exec_n">The line is the percentage of the Health (Function) budget that was spent. The markers note the start of COVID-19 and the US foreign aid freeze.</p>
+          <div id="chart-df-exec" class="chart"></div>
+        </article>
+      </div>
+      <p class="source" data-i18n="df_source">Source: Ministry of the Budget / Directorate General of Policies and Budget Programming (DGPPB), Kinshasa, June 2026.</p>
+    </section>
+
+    <section id="cost" class="panel" hidden>
+      <div class="page-dark">
+        <p class="eyebrow" data-i18n="ce_eyebrow">Context</p>
+        <h1 data-i18n="ce_title">Cost-Effectiveness</h1>
+        <p class="lede" data-i18n="ce_lede">Published cost per DALY sits on the same row as the burden of that health area.</p>
+        <button type="button" class="data-download" data-download="cost" data-i18n="download_data">Download data</button>
+      </div>
+      <div class="method">
+        <article>
+          <h2 data-i18n="ce_c1">What Is Compared</h2>
+          <p class="note" data-i18n="ce_c1b">Published estimates of cost per disability-adjusted life year (DALY) averted are presented against disease burden. Burden figures are drawn from the World Health Organization, and immunization from the Vaccine Impact Modeling Consortium.</p>
+        </article>
+        <article>
+          <h2 data-i18n="ce_c2">Where the Estimates Come From</h2>
+          <p class="note" data-i18n="ce_c2b">Where a cost-effectiveness estimate specific to the DRC is available in the literature, it is used. Otherwise, the estimate is drawn from a comparable setting, either low- and middle-income countries or Sub-Saharan Africa.</p>
+        </article>
+        <article>
+          <h2 data-i18n="ce_c3">How Costs Are Compared</h2>
+          <p class="note" data-i18n="ce_c3b">Every cost is in current US dollars, adjusted with US Bureau of Labor Statistics inflation data, so studies from different years share one axis.</p>
+        </article>
+      </div>
+      <article>
+        <h2 data-i18n="ce_h">Intervention Comparison and Burden</h2>
+        <p class="note" data-i18n="ce_n">Each point is one published study. The line is the range across those studies. The burden chart on the right uses that row's own unit.</p>
+        <div class="ce-head"><span data-i18n="ce_col1">Health Area</span><span data-i18n="ce_col2">Cost per DALY Averted (USD)</span><span data-i18n="ce_col3">Burden, Five Most Recent Years</span></div>
+        <div id="ce-root"></div>
+      </article>
+    </section>
+  </main>
+
+  <dialog id="flow-dialog">
+    <div class="area-dialog-head">
+      <div>
+        <p class="eyebrow" id="flow-dialog-kicker"></p>
+        <h2 id="flow-dialog-title"></h2>
+      </div>
+      <button type="button" id="flow-dialog-close"></button>
+    </div>
+    <p class="note" id="flow-dialog-note"></p>
+    <div class="flow-lines-wrap">
+      <table class="flow-lines" id="flow-lines"></table>
+    </div>
+  </dialog>
+
+  <dialog id="grant-dialog">
+    <div class="area-dialog-head">
+      <div>
+        <p class="eyebrow" id="grant-dialog-kicker"></p>
+        <h2 id="grant-dialog-title"></h2>
+      </div>
+      <button type="button" id="grant-dialog-close"></button>
+    </div>
+    <p class="note" id="grant-dialog-note"></p>
+    <div class="flow-lines-wrap">
+      <table class="flow-lines grant-lines" id="grant-lines"></table>
+    </div>
+  </dialog>
+
+  <script src="i18n.js?v=20261213c"></script>
+  <script src="data.js?v=20261203"></script>
+  <script src="app.js?v=20261213c"></script>
+</body>
+</html>
